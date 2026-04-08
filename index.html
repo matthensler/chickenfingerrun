@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chicken Finger Run | Orange County's Most Delicious 5K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:   #D42020;
+      --red2:  #B81818;
+      --cream: #F5EDD6;
+      --white: #FFFFFF;
+      --dark:  #1A1A1A;
+      --text:  #2C1010;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 36px;
+      background: rgba(245,237,214,0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(212,32,32,0.1);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(44,16,0,0.12); }
+    .nav-logo { height: 46px; display: block; }
+    .nav-cta {
+      display: inline-block; background: var(--red); color: var(--cream);
+      font-family: 'Fredoka One', cursive; font-size: 1rem;
+      padding: 10px 26px; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(212,32,32,0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .nav-cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 22px rgba(212,32,32,0.4); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--cream); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 90px; position: relative; overflow: hidden;
+    }
+    .hero-scatter { position: absolute; inset: 0; pointer-events: none; }
+    .hero-scatter span { position: absolute; opacity: 0.07; font-size: 3rem; animation: sway 10s ease-in-out infinite; }
+    @keyframes sway { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-16px) rotate(6deg); } }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--red); color: var(--cream);
+      font-family: 'Fredoka One', cursive; font-size: 0.95rem;
+      padding: 8px 22px; border-radius: 50px; margin-bottom: 32px;
+      box-shadow: 0 4px 14px rgba(212,32,32,0.3);
+      animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes popIn { from { opacity:0; transform:scale(0.7); } to { opacity:1; transform:scale(1); } }
+
+    .hero-tagline {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.2rem, 6.5vw, 3.6rem);
+      color: var(--text); line-height: 1.15; margin-bottom: 18px;
+      animation: riseUp 0.6s 0.15s ease both;
+    }
+    .hero-tagline .red { color: var(--red); }
+
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 600; color: #7a3a1a;
+      max-width: 460px; line-height: 1.7; margin-bottom: 38px;
+      animation: riseUp 0.6s 0.25s ease both;
+    }
+    .btn-hero {
+      display: inline-block; background: var(--red); color: var(--cream);
+      font-family: 'Fredoka One', cursive; font-size: 1.25rem;
+      padding: 16px 48px; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(212,32,32,0.38); border: none; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      animation: riseUp 0.6s 0.35s ease both;
+    }
+    .btn-hero:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 34px rgba(212,32,32,0.48); }
+    @keyframes riseUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── DIAGONAL RED STRIP ── */
+    .strip {
+      position: relative; background: var(--red);
+      padding: 72px 24px 88px;
+      clip-path: polygon(0 10%, 100% 0%, 100% 90%, 0% 100%);
+      margin: -28px 0; z-index: 1;
+    }
+    .strip-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; text-align: center; }
+    .strip-item { padding: 20px 16px; }
+    .strip-icon { font-size: 2.8rem; margin-bottom: 12px; display: block; }
+    .strip-item h3 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--cream); margin-bottom: 8px; }
+    .strip-item p { font-size: 0.88rem; font-weight: 600; color: rgba(245,237,214,0.78); line-height: 1.55; }
+
+    /* ── RACE OPTIONS ── */
+    .options { background: var(--cream); padding: 96px 24px 84px; text-align: center; position: relative; z-index: 2; }
+    .options-label { font-weight: 900; font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+    .options-title { font-family: 'Fredoka One', cursive; font-size: clamp(2rem,5vw,3rem); color: var(--text); margin-bottom: 10px; }
+    .options-sub { font-size: 0.98rem; font-weight: 600; color: #7a3a1a; max-width: 460px; margin: 0 auto 48px; line-height: 1.65; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; max-width: 860px; margin: 0 auto 44px; }
+    .card {
+      background: var(--white); border-radius: 20px; padding: 38px 24px;
+      box-shadow: 0 4px 18px rgba(44,16,0,0.07); border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: var(--red); transform: translateY(-6px); box-shadow: 0 14px 36px rgba(212,32,32,0.13); }
+    .card-icon { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+    .card h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--text); margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; font-weight: 600; color: #7a4020; line-height: 1.6; }
+    .btn-outline {
+      display: inline-block; background: transparent; color: var(--red);
+      font-family: 'Fredoka One', cursive; font-size: 1.15rem;
+      padding: 14px 42px; border-radius: 50px; border: 2.5px solid var(--red);
+      text-decoration: none; cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { background: var(--red); color: var(--cream); transform: translateY(-2px); }
+
+    /* ── DARK ABOUT ── */
+    .about { background: var(--dark); padding: 90px 24px; text-align: center; }
+    .about-inner { max-width: 620px; margin: 0 auto; }
+    .about h2 { font-family: 'Fredoka One', cursive; font-size: clamp(1.9rem,5vw,2.9rem); color: var(--red); margin-bottom: 22px; line-height: 1.15; }
+    .about p { font-size: 1rem; font-weight: 600; color: rgba(245,237,214,0.75); line-height: 1.8; margin-bottom: 16px; }
+    .about p:last-of-type { margin-bottom: 0; }
+
+    /* ── FOOTER ── */
+    footer { background: #111; padding: 36px 24px; text-align: center; }
+    .footer-logo { height: 56px; margin-bottom: 14px; opacity: 0.9; }
+    footer p { font-size: 0.8rem; font-weight: 700; color: rgba(245,237,214,0.3); margin-bottom: 10px; }
+    .footer-links { display: flex; gap: 24px; justify-content: center; }
+    .footer-links a { color: rgba(212,32,32,0.7); text-decoration: none; font-weight: 700; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--cream); }
+
+    /* ── POPUP OVERLAY ── */
+    .popup-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(26,10,0,0.65);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .popup-overlay.active { opacity: 1; pointer-events: all; }
+
+    .popup {
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 48px 40px 40px;
+      max-width: 460px; width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .popup-overlay.active .popup { transform: translateY(0) scale(1); }
+
+    .popup-close {
+      position: absolute; top: 14px; right: 18px;
+      background: none; border: none; cursor: pointer;
+      font-size: 1.4rem; color: #a07050; line-height: 1;
+      transition: color 0.2s, transform 0.15s;
+    }
+    .popup-close:hover { color: var(--red); transform: scale(1.2); }
+
+    .popup-chicken { font-size: 3rem; margin-bottom: 10px; display: block; animation: popIn 0.5s 0.1s cubic-bezier(.34,1.56,.64,1) both; }
+
+    .popup h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.9rem; color: var(--text);
+      line-height: 1.15; margin-bottom: 10px;
+    }
+    .popup h2 .red { color: var(--red); }
+    .popup p {
+      font-size: 0.93rem; font-weight: 600; color: #7a3a1a;
+      line-height: 1.65; margin-bottom: 24px;
+    }
+
+    /* Mailchimp embed overrides */
+    #mc_embed_signup { background: transparent !important; }
+    #mc_embed_signup form { padding: 0 !important; }
+    #mc_embed_signup .mc-field-group { width: 100% !important; padding-bottom: 12px !important; }
+    #mc_embed_signup input.email {
+      width: 100% !important;
+      padding: 14px 20px !important;
+      border-radius: 50px !important;
+      border: 2px solid rgba(212,32,32,0.25) !important;
+      font-family: 'Nunito', sans-serif !important;
+      font-size: 1rem !important; font-weight: 600 !important;
+      background: var(--white) !important;
+      color: var(--text) !important;
+      outline: none !important;
+      transition: border-color 0.2s !important;
+    }
+    #mc_embed_signup input.email:focus { border-color: var(--red) !important; }
+    #mc_embed_signup input.email::placeholder { color: #b09070 !important; }
+    #mc_embed_signup .button, #mc_embed_signup input[type=submit] {
+      width: 100% !important;
+      background: var(--red) !important;
+      color: var(--cream) !important;
+      font-family: 'Fredoka One', cursive !important;
+      font-size: 1.15rem !important;
+      padding: 14px 24px !important;
+      border-radius: 50px !important;
+      border: none !important;
+      cursor: pointer !important;
+      box-shadow: 0 6px 20px rgba(212,32,32,0.35) !important;
+      transition: transform 0.15s, box-shadow 0.15s !important;
+      height: auto !important;
+      line-height: 1.2 !important;
+    }
+    #mc_embed_signup .button:hover, #mc_embed_signup input[type=submit]:hover {
+      background: var(--red2) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 10px 28px rgba(212,32,32,0.45) !important;
+    }
+    #mc_embed_signup div.mce_inline_error {
+      border-radius: 8px !important;
+      font-family: 'Nunito', sans-serif !important;
+      font-weight: 700 !important;
+    }
+    #mc_embed_signup #mce-responses { width: 100% !important; }
+    #mc_embed_signup #mce-success-response {
+      color: #1a7a13 !important; font-weight: 700 !important;
+      font-family: 'Nunito', sans-serif !important; font-size: 0.95rem !important;
+    }
+    #mc_embed_signup #mce-error-response {
+      color: var(--red) !important; font-weight: 700 !important;
+      font-family: 'Nunito', sans-serif !important; font-size: 0.95rem !important;
+    }
+
+    .popup-note { font-size: 0.76rem !important; color: #b09070 !important; margin-top: 12px !important; margin-bottom: 0 !important; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 10px 18px; }
+      .nav-logo { height: 36px; }
+      .strip { clip-path: polygon(0 5%, 100% 0%, 100% 95%, 0% 100%); padding: 60px 24px 72px; }
+      .strip-inner { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; max-width: 340px; }
+      .popup { padding: 36px 24px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <img class="cfr-logo" src="" alt="Chicken Finger Run" class="nav-logo" />
+    <button class="nav-cta" onclick="openPopup()">Join the Waitlist 🍗</button>
+  </nav>
+
+  <!-- BLOCK 1: HERO -->
+  <section class="hero">
+    <div class="hero-scatter" aria-hidden="true">
+      <span style="top:9%;left:6%;animation-delay:0s">🍗</span>
+      <span style="top:14%;left:87%;animation-delay:1.8s;font-size:2.2rem">🏃</span>
+      <span style="top:70%;left:8%;animation-delay:3.2s;font-size:2rem">🏅</span>
+      <span style="top:78%;left:84%;animation-delay:0.9s">🍗</span>
+      <span style="top:42%;left:4%;animation-delay:2.4s;font-size:1.8rem">🎉</span>
+      <span style="top:52%;left:90%;animation-delay:1.2s;font-size:2rem">🐔</span>
+      <span style="top:88%;left:50%;animation-delay:4.1s;font-size:2.2rem">🍗</span>
+    </div>
+
+    <div class="hero-badge">🍗 Coming Fall 2026 &nbsp;·&nbsp; Orange County</div>
+
+    <p class="hero-tagline">
+      Your Finish Line Has<br>Never Tasted<br><span class="red">This Good.</span>
+    </p>
+
+    <p class="hero-sub">
+      Chicken Finger Run is a high-energy, social running experience
+      inspired by America's most beloved food — inclusive, family-friendly,
+      and built for community.
+    </p>
+
+    <button class="btn-hero" onclick="openPopup()">Join the Waitlist 🍗</button>
+  </section>
+
+  <!-- BLOCK 2: DIAGONAL RED STRIP -->
+  <div class="strip">
+    <div class="strip-inner">
+      <div class="strip-item">
+        <span class="strip-icon">🏃</span>
+        <h3>More Social Than Race</h3>
+        <p>All paces welcome. Walk, jog, or run — it's about community, not competition.</p>
+      </div>
+      <div class="strip-item">
+        <span class="strip-icon">👨‍👩‍👧‍👦</span>
+        <h3>Family Friendly</h3>
+        <p>Multiple race options for all ages, from kids dashes to 5K run/walks.</p>
+      </div>
+      <div class="strip-item">
+        <span class="strip-icon">🍗</span>
+        <h3>Epic Finish Area</h3>
+        <p>All-you-can-eat chicken finger feast, live music, and community vibes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCK 3: RACE OPTIONS -->
+  <section class="options">
+    <p class="options-label">Race Options</p>
+    <h2 class="options-title">Choose Your Adventure</h2>
+    <p class="options-sub">
+      Whether you're a seasoned runner or just here for the chicken fingers,
+      there's a race distance with your name on it.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🏅</span>
+        <h3>5K Run/Walk</h3>
+        <p>The full experience — 3.1 miles of fun, community, and chicken finger energy.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🍗</span>
+        <h3>1-Mile Fun Run</h3>
+        <p>Perfect for beginners, casual movers, and anyone who came for the vibes.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⭐</span>
+        <h3>Kids Dash</h3>
+        <p>A specially designed sprint for the little ones. Big cheers, big smiles.</p>
+      </div>
+    </div>
+    <button class="btn-outline" onclick="openPopup()">Get Event Announcements</button>
+  </section>
+
+  <!-- BLOCK 4: DARK ABOUT -->
+  <section class="about">
+    <div class="about-inner">
+      <h2>A New Kind of Running Event</h2>
+      <p>
+        Chicken Finger Run is the first running experience built around America's most beloved comfort food — blending movement, community, and one of the country's most recognizable cultural icons into a single, high-energy event.
+      </p>
+      <p>
+        Launching in Orange County in Fall 2026, with plans to expand nationally following its debut.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img class="cfr-logo" src="" alt="Chicken Finger Run" class="footer-logo" />
+    <p>© 2026 Chicken Finger Run · A Hop To It Events Production</p>
+    <div class="footer-links">
+      <a href="/cdn-cgi/l/email-protection#1179747d7d7e51797e61657e78653f7467747f6562">Contact</a>
+      <a href="https://hoptoit.events" target="_blank">Hop To It Events</a>
+    </div>
+  </footer>
+
+  <!-- MAILCHIMP POPUP -->
+  <div class="popup-overlay" id="popupOverlay" onclick="closeOnBg(event)">
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <button class="popup-close" onclick="closePopup()" aria-label="Close">✕</button>
+      <span class="popup-chicken">🍗</span>
+      <h2 id="popupTitle">Be First to the <span class="red">Finish Line.</span></h2>
+      <p>Get early access, founding pricing, and updates before we open to the public.</p>
+
+      <!-- ============================================================
+           MAILCHIMP EMBED — replace action URL with your own list URL
+           See setup instructions in the downloaded README
+           ============================================================ -->
+      <div id="mc_embed_signup">
+        <form action="https://YOUR-MAILCHIMP-LIST-URL.list-manage.com/subscribe/post?u=XXXXXXXX&amp;id=YYYYYYYY&amp;f_id=ZZZZZZZZ"
+              method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form"
+              class="validate" target="_blank" novalidate>
+          <div id="mc_embed_signup_scroll">
+            <div class="mc-field-group">
+              <input type="email" value="" name="EMAIL" class="required email"
+                     id="mce-EMAIL" placeholder="your@email.com" required />
+            </div>
+            <!-- Anti-bot honeypot — do not remove -->
+            <div style="position:absolute;left:-5000px" aria-hidden="true">
+              <input type="text" name="b_XXXXXXXX_YYYYYYYY" tabindex="-1" value="" />
+            </div>
+            <div id="mce-responses" class="clear foot">
+              <div class="response" id="mce-error-response" style="display:none"></div>
+              <div class="response" id="mce-success-response" style="display:none"></div>
+            </div>
+            <div class="clear foot" style="margin-top:8px">
+              <input type="submit" value="Count Me In 🍗" name="subscribe"
+                     id="mc-embedded-subscribe" class="button" />
+            </div>
+          </div>
+        </form>
+      </div>
+      <!-- ============================================================ -->
+
+      <p class="popup-note">No spam. Just chicken. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <!-- Mailchimp validation script -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
+  <script>
+    // Nav scroll shadow
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    // Popup logic
+    function openPopup() {
+      document.getElementById('popupOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePopup() {
+      document.getElementById('popupOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function closeOnBg(e) {
+      if (e.target === document.getElementById('popupOverlay')) closePopup();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closePopup();
+    });
+
+    // Auto-show popup after 8 seconds (only once per session)
+    if (!sessionStorage.getItem('cfr_popup_shown')) {
+      setTimeout(() => {
+        openPopup();
+        sessionStorage.setItem('cfr_popup_shown', '1');
+      }, 8000);
+    }
+
+    // Mailchimp
+    (function($) {
+      window.fnames = new Array(); window
